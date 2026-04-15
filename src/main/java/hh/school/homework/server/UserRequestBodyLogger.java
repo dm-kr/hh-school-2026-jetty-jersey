@@ -16,7 +16,7 @@ import java.time.temporal.ChronoUnit;
 @Slf4j
 @ControllerAdvice
 @RequiredArgsConstructor
-public class UserRequestInterceptor extends RequestBodyAdviceAdapter {
+public class UserRequestBodyLogger extends RequestBodyAdviceAdapter {
 
   private final HttpServletRequest request;
 

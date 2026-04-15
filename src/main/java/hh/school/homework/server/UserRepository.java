@@ -1,17 +1,19 @@
 package hh.school.homework.server;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class UserRepository {
 
-  private final Map<Long, User> data = new HashMap<>();
+  private final Map<Long, User> data = new ConcurrentHashMap<>();
   private final AtomicLong idGenerator = new AtomicLong(1);
 
   public List<User> findAllUsers() {
@@ -21,7 +23,7 @@ public class UserRepository {
   public User findUserById(Long id) {
     User user = data.get(id);
     if (user == null) {
-      throw new RuntimeException("User not found: " + id);
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found: " + id);
     }
     return user;
   }
